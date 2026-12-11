@@ -1,3 +1,8 @@
+### 1.0.4
+
+- return printable ASCII input without processing it
+- store the code point tables as bit arrays for constant time lookups
+
 ### 1.0.3
 
 - added build management for browser js file

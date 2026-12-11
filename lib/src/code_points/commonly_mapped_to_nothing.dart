@@ -1,6 +1,8 @@
+import 'code_point_set.dart';
+
 /// B.1 Commonly mapped to nothing
 /// https://tools.ietf.org/html/rfc3454#appendix-B.1
-var commonly_mapped_to_nothing = [
+final commonly_mapped_to_nothing = CodePointSet([
   0x00ad,
   0x034f,
   0x1806,
@@ -28,4 +30,4 @@ var commonly_mapped_to_nothing = [
   0xfe0e,
   0xfe0f,
   0xfeff,
-];
+]);

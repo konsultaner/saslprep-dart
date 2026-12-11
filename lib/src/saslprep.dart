@@ -38,11 +38,29 @@ class Saslprep {
     return codePoints;
   }
 
+  /// Whether [input] only consists of the characters U+0020 to U+007E.
+  static bool _isPrintableAscii(String input) {
+    for (var i = 0; i < input.length; i++) {
+      var codeUnit = input.codeUnitAt(i);
+      if (codeUnit < 0x20 || codeUnit > 0x7e) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   /// This computes the saslprep algorithm. to allow allow unassigned use the
   /// [options] and set [options.allowUnassigned] to true
   static String saslprep(String input, {SaslprepOptions? options}) {
     if (input.isEmpty) {
       return '';
+    }
+
+    // Printable ASCII is not changed by the mapping or by NFKC, contains no
+    // prohibited, unassigned or RandALCat characters, and is therefore
+    // already prepared.
+    if (_isPrintableAscii(input)) {
+      return input;
     }
 
     // 1. Map
