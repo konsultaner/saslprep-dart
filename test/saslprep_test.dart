@@ -76,6 +76,66 @@ void main() {
           () => Saslprep.saslprep('\u0627\u0031'), throwsA(isA<Exception>()));
     });
 
+    test('should return printable ASCII unchanged', () {
+      var printable =
+          String.fromCharCodes([for (var i = 0x20; i <= 0x7e; i++) i]);
+      expect(Saslprep.saslprep(printable), same(printable));
+      expect(Saslprep.saslprep(' '), same(' '));
+      expect(Saslprep.saslprep('~'), same('~'));
+      expect(Saslprep.saslprep('correct horse battery staple'),
+          equals('correct horse battery staple'));
+      expect(Saslprep.saslprep('user', options: SaslprepOptions(true)),
+          equals('user'));
+      expect(Saslprep.saslprep(''), equals(''));
+    });
+
+    test('should throw on every ASCII control character', () {
+      for (var i = 0; i <= 0x1f; i++) {
+        expect(() => Saslprep.saslprep('a${String.fromCharCode(i)}b'),
+            throwsA(isA<Exception>()),
+            reason: 'U+${i.toRadixString(16).padLeft(4, '0')}');
+      }
+      expect(() => Saslprep.saslprep('\u007F'), throwsA(isA<Exception>()));
+      expect(() => Saslprep.saslprep('ab\u007F'), throwsA(isA<Exception>()));
+      expect(() => Saslprep.saslprep('\u0000ab'), throwsA(isA<Exception>()));
+    });
+
+    test('should fully process ASCII mixed with other characters', () {
+      // first character after the printable ASCII range
+      expect(() => Saslprep.saslprep('a\u0080b'), throwsA(isA<Exception>()));
+
+      // mapping and normalization
+      expect(Saslprep.saslprep('user\u00ADname'), equals('username'));
+      expect(Saslprep.saslprep('pass\u00A0word'), equals('pass word'));
+      expect(Saslprep.saslprep('pass\u3000word'), equals('pass word'));
+      expect(Saslprep.saslprep('abc\u00AA'), equals('abca'));
+      expect(Saslprep.saslprep('chapter \u2168'), equals('chapter IX'));
+      expect(Saslprep.saslprep('\uFF21BC'), equals('ABC'));
+      expect(Saslprep.saslprep('p\u00E4ssw\u00F6rd'),
+          equals('p\u00E4ssw\u00F6rd'));
+      expect(Saslprep.saslprep('pa\u0308ssword'), equals('p\u00E4ssword'));
+
+      // prohibited
+      expect(
+          () => Saslprep.saslprep('password\u200E'), throwsA(isA<Exception>()));
+      expect(
+          () => Saslprep.saslprep('\uE000password'), throwsA(isA<Exception>()));
+
+      // unassigned
+      expect(
+          () => Saslprep.saslprep('password\u0221'), throwsA(isA<Exception>()));
+      expect(
+          Saslprep.saslprep('password\u0221', options: SaslprepOptions(true)),
+          equals('password\u0221'));
+
+      // bidi
+      expect(() => Saslprep.saslprep('\u0627abc'), throwsA(isA<Exception>()));
+      expect(() => Saslprep.saslprep('abc\u0627'), throwsA(isA<Exception>()));
+      expect(
+          () => Saslprep.saslprep('\u0627a\u0628'), throwsA(isA<Exception>()));
+      expect(Saslprep.saslprep('\u0627 1 \u0628'), equals('\u0627 1 \u0628'));
+    });
+
     test('should handle unassigned code points', () {
       expect(() => Saslprep.saslprep('a\u0487'), throwsA(isA<Exception>()));
       expect(() => Saslprep.saslprep('a\u0487', options: SaslprepOptions(true)),
