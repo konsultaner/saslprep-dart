@@ -1,6 +1,8 @@
+import 'code_point_set.dart';
+
 /// D.2 Characters with bidirectional property "L"
 /// https://tools.ietf.org/html/rfc3454#appendix-D.2
-var bidirectional_l = [
+final bidirectional_l = CodePointSet([
   for (var i = 0x0041; i <= 0x005a; i++) i,
   for (var i = 0x0061; i <= 0x007a; i++) i,
   0x00aa,
@@ -361,4 +363,4 @@ var bidirectional_l = [
   for (var i = 0x2f800; i <= 0x2fa1d; i++) i,
   for (var i = 0xf0000; i <= 0xffffd; i++) i,
   for (var i = 0x100000; i <= 0x10fffd; i++) i,
-];
+]);
