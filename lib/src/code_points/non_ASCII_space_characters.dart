@@ -1,6 +1,8 @@
+import 'code_point_set.dart';
+
 /// C.1.2 Non-ASCII space characters
 /// https://tools.ietf.org/html/rfc3454#appendix-C.1.2
-var non_ASCII_space_characters = [
+const non_ASCII_space_code_points = [
   0x00a0 /* NO-BREAK SPACE */,
   0x1680 /* OGHAM SPACE MARK */,
   0x2000 /* EN QUAD */,
@@ -19,3 +21,6 @@ var non_ASCII_space_characters = [
   0x205f /* MEDIUM MATHEMATICAL SPACE */,
   0x3000 /* IDEOGRAPHIC SPACE */,
 ];
+
+/// [non_ASCII_space_code_points] as a set.
+final non_ASCII_space_characters = CodePointSet(non_ASCII_space_code_points);

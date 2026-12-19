@@ -1,6 +1,8 @@
+import 'code_point_set.dart';
+
 /// A.1 Unassigned code points in Unicode 3.2
 /// https://tools.ietf.org/html/rfc3454#appendix-A.1
-var unassigned_code_points = [
+final unassigned_code_points = CodePointSet([
   0x0221,
   for (var i = 0x0234; i <= 0x024f; i++) i,
   for (var i = 0x02ae; i <= 0x02af; i++) i,
@@ -397,4 +399,4 @@ var unassigned_code_points = [
   0xe0000,
   for (var i = 0xe0002; i <= 0xe001f; i++) i,
   for (var i = 0xe0080; i <= 0xefffd; i++) i,
-];
+]);

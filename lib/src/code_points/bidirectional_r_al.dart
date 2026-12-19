@@ -1,6 +1,8 @@
+import 'code_point_set.dart';
+
 /// D.1 Characters with bidirectional property "R" or "AL"
 /// https://tools.ietf.org/html/rfc3454#appendix-D.1
-var bidirectional_r_al = [
+final bidirectional_r_al = CodePointSet([
   0x05be,
   0x05c0,
   0x05c3,
@@ -35,4 +37,4 @@ var bidirectional_r_al = [
   for (var i = 0xfdf0; i <= 0xfdfc; i++) i,
   for (var i = 0xfe70; i <= 0xfe74; i++) i,
   for (var i = 0xfe76; i <= 0xfefc; i++) i,
-];
+]);
