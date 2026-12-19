@@ -73,6 +73,9 @@ class Saslprep {
 
     // 2. Normalize
     var normalized_input = unorm.nfkc(String.fromCharCodes(mapped_input));
+    if (normalized_input.isEmpty) {
+      return '';
+    }
 
     var normalized_map = toCodePoints(normalized_input);
 

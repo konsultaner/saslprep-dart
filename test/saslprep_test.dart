@@ -24,6 +24,11 @@ void main() {
       expect(Saslprep.saslprep('I\u00ADX'), equals('IX'));
     });
 
+    test('returns an empty string when all characters map to nothing', () {
+      expect(Saslprep.saslprep('\u00AD'), equals(''));
+      expect(Saslprep.saslprep('\u00AD\u200D\uFEFF'), equals(''));
+    });
+
     test('should replace `Non-ASCII space characters` with space', () {
       expect(Saslprep.saslprep('a\u00A0b'), equals('a\u0020b'));
     });

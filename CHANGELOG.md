@@ -1,3 +1,8 @@
+### 1.0.5
+
+- Return an empty string instead of throwing a `RangeError` when all input characters map to nothing.
+- Fix coverage generation in GitHub Actions by reading only the test coverage directory.
+
 ### 1.0.4
 
 - return printable ASCII input without processing it
