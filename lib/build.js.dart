@@ -1,7 +1,11 @@
+import 'dart:js_interop';
+
 import 'package:saslprep/saslprep.dart';
 
-import 'dart:js' as js;
+@JS('saslprep')
+external set _saslprep(JSFunction value);
 
+/// Exposes SASLprep as the JavaScript function `window.saslprep(input)`.
 void main() {
-  js.context['saslprep'] = Saslprep.saslprep;
+  _saslprep = ((String input) => Saslprep.saslprep(input)).toJS;
 }

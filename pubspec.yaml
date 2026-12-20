@@ -1,6 +1,6 @@
 name: saslprep
 homepage: https://github.com/konsultaner/saslprep-dart
-version: 1.0.5
+version: 1.1.0
 description: >-
   This package provides the Stringprep (rfc4013) Profile for User Names and Passwords for dart. A port of https://github.com/reklatsmasters/saslprep to the dart lang
 dependencies:
@@ -8,8 +8,7 @@ dependencies:
 dev_dependencies:
   test: ^1.20.1
   build_runner: ^2.1.0
-  build_test: ^2.1.0
-  build_web_compilers: ^3.0.0
-  pedantic: ^1.11.1
+  build_web_compilers: ^4.0.10
+  lints: ^4.0.0
 environment:
-  sdk:  '>=2.12.0 <4.0.0'
+  sdk: ^3.3.0

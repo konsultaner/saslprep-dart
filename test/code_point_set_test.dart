@@ -1,5 +1,5 @@
 import 'package:saslprep/src/code_points/code_point_set.dart';
-import 'package:saslprep/src/code_points/non_ASCII_space_characters.dart';
+import 'package:saslprep/src/code_points/non_ascii_space_characters.dart';
 import 'package:saslprep/src/code_points/prohibited_characters.dart';
 import 'package:saslprep/src/code_points/unassigned.dart';
 import 'package:test/test.dart';
@@ -40,25 +40,25 @@ void main() {
 
   group('code point tables', () {
     test('should cover range boundaries', () {
-      expect(unassigned_code_points.contains(0x0220), isFalse);
-      expect(unassigned_code_points.contains(0x0221), isTrue);
-      expect(unassigned_code_points.contains(0x0233), isFalse);
-      expect(unassigned_code_points.contains(0x0234), isTrue);
-      expect(unassigned_code_points.contains(0x024f), isTrue);
-      expect(unassigned_code_points.contains(0x0250), isFalse);
-      expect(unassigned_code_points.contains(0xefffd), isTrue);
-      expect(unassigned_code_points.contains(0xefffe), isFalse);
+      expect(unassignedCodePoints.contains(0x0220), isFalse);
+      expect(unassignedCodePoints.contains(0x0221), isTrue);
+      expect(unassignedCodePoints.contains(0x0233), isFalse);
+      expect(unassignedCodePoints.contains(0x0234), isTrue);
+      expect(unassignedCodePoints.contains(0x024f), isTrue);
+      expect(unassignedCodePoints.contains(0x0250), isFalse);
+      expect(unassignedCodePoints.contains(0xefffd), isTrue);
+      expect(unassignedCodePoints.contains(0xefffe), isFalse);
     });
 
     test('prohibited characters should include non-ASCII spaces', () {
-      for (var codePoint in non_ASCII_space_code_points) {
-        expect(non_ASCII_space_characters.contains(codePoint), isTrue);
-        expect(prohibited_characters.contains(codePoint), isTrue);
+      for (var codePoint in nonAsciiSpaceCodePoints) {
+        expect(nonAsciiSpaceCharacters.contains(codePoint), isTrue);
+        expect(prohibitedCharacters.contains(codePoint), isTrue);
       }
-      expect(non_ASCII_space_characters.contains(0x20), isFalse);
-      expect(prohibited_characters.contains(0x20), isFalse);
-      expect(prohibited_characters.contains(0x7f), isTrue);
-      expect(prohibited_characters.contains(0x10fffd), isTrue);
+      expect(nonAsciiSpaceCharacters.contains(0x20), isFalse);
+      expect(prohibitedCharacters.contains(0x20), isFalse);
+      expect(prohibitedCharacters.contains(0x7f), isTrue);
+      expect(prohibitedCharacters.contains(0x10fffd), isTrue);
     });
   });
 }

@@ -1,9 +1,9 @@
 import 'code_point_set.dart';
-import 'non_ASCII_space_characters.dart';
+import 'non_ascii_space_characters.dart';
 
 /// 2.3.  Prohibited Output
-final prohibited_characters = CodePointSet([
-  ...non_ASCII_space_code_points,
+final prohibitedCharacters = CodePointSet([
+  ...nonAsciiSpaceCodePoints,
   // C.2.1 ASCII control characters
   // https://tools.ietf.org/html/rfc3454#appendix-C.2.1
   for (var i = 0; i <= 0x001f; i++) i /* [CONTROL CHARACTERS] */,

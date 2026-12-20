@@ -1,3 +1,9 @@
+### 1.1.0
+
+- Replace the deprecated `dart:js` browser binding with `dart:js_interop`. The JavaScript API remains `window.saslprep(input)`.
+- Require Dart 3.3 or later for the new interop API.
+- Update internal names to follow Dart conventions and use the core Dart lints.
+
 ### 1.0.5
 
 - Return an empty string instead of throwing a `RangeError` when all input characters map to nothing.
